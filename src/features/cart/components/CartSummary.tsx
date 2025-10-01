@@ -63,7 +63,6 @@ export default function CartSummary({
           <span>${(CartHeader.Total + 4.99).toFixed(2)}</span>
         </div>
 
-        {/* Coupon Code */}
         <CouponSection cartHeaderDto={CartHeader} />
 
         <Button className="w-full text-lg font-semibold mt-4">

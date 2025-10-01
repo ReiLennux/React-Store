@@ -56,8 +56,8 @@ export function ProductTable({
 
         return (
           <Card className="rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300" key={row.id}>
-            <ProductDetails product={row.original}>
-              <div>
+            <div>
+              <ProductDetails product={row.original}>
 
                 <CardHeader className="flex justify-center rounded-t-2xl">
                   <img
@@ -66,17 +66,18 @@ export function ProductTable({
                     className="max-w-[150px] rounded-md"
                   />
                 </CardHeader>
-                <CardContent className="space-y-3 px-4 py-4">
-                  <p className="text-xl font-semibold line-clamp-2 min-h-[3.5rem]">{name}</p>
-                  <p className="text-sm text-gray-500">In Stock: {stock}</p>
+              </ProductDetails>
 
-                  <div className="flex items-center justify-between mt-4">
-                    <h1 className="text-3xl font-bold">${price}</h1>
-                    <AddToCart productDto={productDtoToProductFromCartDto(row.original)} />
-                  </div>
-                </CardContent>
-              </div>
-            </ProductDetails>
+              <CardContent className="space-y-3 px-4 py-4">
+                <p className="text-xl font-semibold line-clamp-2 min-h-[3.5rem]">{name}</p>
+                <p className="text-sm text-gray-500">In Stock: {stock}</p>
+
+                <div className="flex items-center justify-between mt-4">
+                  <h1 className="text-3xl font-bold">${price}</h1>
+                  <AddToCart productDto={productDtoToProductFromCartDto(row.original)} />
+                </div>
+              </CardContent>
+            </div>
             <ProtectedComponent allowedRoles={["ADMINISTRADOR"]}>
               <CardFooter className="grid grid-cols-2 gap-3 border-t pt-4">
                 <Button

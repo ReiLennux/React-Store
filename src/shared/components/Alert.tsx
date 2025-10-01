@@ -22,7 +22,7 @@ const variants = {
 
 type AlertProps = {
   type: keyof typeof variants;
-  message: string;
+  message?: string;
   onClose?: () => void;
   duration?: number; // miliseconds 
 };
@@ -41,7 +41,7 @@ export function Alert({ type = 'info', message, onClose, duration = 3000 }: Aler
   return (
     <div className={`flex items-start gap-3 p-4 border rounded-md ${bg}`}>
       <div className="mt-1">{icon}</div>
-      <div className="flex-1">{message}</div>
+      <div className="flex-1">{message == null || message.trim() == "" ? "Operation completed" : message}</div>
       {onClose && (
         <button onClick={onClose} className="text-sm text-gray-500 hover:text-gray-800">
           ✕

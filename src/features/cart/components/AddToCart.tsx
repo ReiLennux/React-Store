@@ -45,7 +45,7 @@ export default function AddToCart({ productDto }: AddToCartProps) {
     } as CartDto);
 
     if (response?.isSuccess) {
-      showAlert(response.message!, "success", 3000);
+      showAlert(response.message || "Added Successfully", "success", 3000);
     } else {
       showAlert(response?.message || "Failed to add to cart", "error", 3000);
     }

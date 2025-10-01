@@ -3,15 +3,14 @@ import { useGet } from "../hooks/useCoupons";
 import { CouponsResponseDto } from "../types/coupons.types";
 import { CopyIcon, CheckIcon, InfoIcon, XIcon } from "lucide-react";
 
-// Colores de fondo posibles (puedes agregar más)
 const COLORS = [
-  "bg-blue-600",
-  "bg-green-600",
-  "bg-indigo-600",
-  "bg-purple-600",
-  "bg-pink-600",
-  "bg-yellow-500",
-  "bg-rose-600",
+  "bg-blue-400",
+  "bg-green-400",
+  "bg-indigo-400",
+  "bg-purple-400",
+  "bg-pink-400",
+  "bg-yellow-400",
+  "bg-rose-400",
 ];
 
 export default function CouponRibbon() {
@@ -19,7 +18,7 @@ export default function CouponRibbon() {
   const [coupon, setCoupon] = useState<CouponsResponseDto | null>(null);
   const [copied, setCopied] = useState(false);
   const [visible, setVisible] = useState(true);
-  const [bgColor, setBgColor] = useState("bg-blue-600");
+  const [bgColor, setBgColor] = useState("bg-blue-400");
 
   useEffect(() => {
     const fetchCoupons = async () => {
@@ -52,15 +51,15 @@ export default function CouponRibbon() {
       className={`fixed top-0 left-0 right-0 z-50 ${bgColor} text-white px-4 py-2 flex items-center justify-between shadow-md text-sm`}
     >
       <div className="flex items-center gap-2">
-        <span className="font-semibold">Cupón del día:</span>
+        <span className="font-semibold">Coupon of the day:</span>
         <button
           onClick={handleCopy}
-          className="bg-white text-gray-800 font-mono font-bold px-3 py-1 rounded hover:bg-gray-100 transition"
+          className="bg-white text-gray-800 font-mono font-bold px-3 py-1 rounded hover:bg-gray-400 transition"
         >
           {coupon.couponCode}
         </button>
         {copied ? (
-          <CheckIcon className="w-4 h-4 text-green-300" />
+          <CheckIcon className="w-4 h-4 text-green-400" />
         ) : (
           <CopyIcon className="w-4 h-4 text-white opacity-70" />
         )}
@@ -71,12 +70,11 @@ export default function CouponRibbon() {
           <InfoIcon className="w-4 h-4" />
           <span>
             {coupon.discount}
-            {coupon.AmountType === "PERCENT" ? "%" : "$"} de descuento en compras
-            mayores a ${coupon.minAmount}
+            {coupon.AmountType === "PERCENT" ? "%" : "$"} off
+            up to ${coupon.minAmount} amount
           </span>
         </div>
 
-        {/* Botón de cerrar */}
         <button
           onClick={() => setVisible(false)}
           aria-label="Cerrar banner"

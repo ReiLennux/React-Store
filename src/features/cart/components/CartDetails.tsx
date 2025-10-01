@@ -77,15 +77,14 @@ export default function CartDetails({
               </div>
 
               <div className="flex items-center gap-4">
-                {/* Quantity */}
-                <div className="flex items-center border rounded-md px-2">
-                  <Button variant="ghost" size="icon">
+                <div className="flex items-center  rounded-md px-2">
+                  {/* <Button variant="ghost" size="icon">
                     –
-                  </Button>
-                  <span className="px-2 text-sm">{item.Count}</span>
-                  <Button variant="ghost" size="icon">
+                  </Button> */}
+                  <span className="px-2 text-sm">x {item.Count}</span>
+                  {/* <Button variant="ghost" size="icon">
                     +
-                  </Button>
+                  </Button> */}
                 </div>
 
                 {/* Price */}
