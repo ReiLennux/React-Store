@@ -1,4 +1,4 @@
-# 🛒 React-Store — Panel de tienda y administración en React
+# React-Store — Panel de tienda y administración en React
 
 <div align="center">
 
@@ -15,7 +15,7 @@
 
 ---
 
-## 📖 Descripción
+## Descripción
 
 React-Store es un panel de administración y tienda construido con React y TypeScript. Cada dominio vive en su propia carpeta dentro de `src/features` con API, hooks, servicios, tipos y componentes. La autenticación y la sesión se basan en cookies, el rol se extrae del JWT y las rutas se protegen por sesión y por rol (`ADMINISTRADOR`, `VENTAS`).
 
@@ -23,7 +23,7 @@ Consume cuatro microservicios configurables por separado: autenticación/usuario
 
 ---
 
-## ✨ Características destacadas
+## Características destacadas
 
 - **Autenticación**: inicio de sesión y registro contra el microservicio de usuarios.
 - **Sesión en cookies**: guarda `token`, `userId`, `userName`, `userEmail` y `userPhoneNumber`.
@@ -37,7 +37,7 @@ Consume cuatro microservicios configurables por separado: autenticación/usuario
 
 ---
 
-## 🏗️ Arquitectura del proyecto
+## Arquitectura del proyecto
 
 ```text
 src/
@@ -82,7 +82,7 @@ El rol y la sesión se leen con `src/shared/utils/tokenDecoder.ts` y `src/shared
 
 ---
 
-## 🗺️ Rutas
+## Rutas
 
 | Ruta | Acceso | Componente | Descripción |
 | --- | --- | --- | --- |
@@ -105,7 +105,7 @@ Las rutas de negocio cuelgan de `/` y están envueltas en `ProtectedRoute` + `Ma
 
 ---
 
-## ⚙️ Configuración y ejecución local
+## Configuración y ejecución local
 
 ### 1. Requisitos previos
 
@@ -159,7 +159,7 @@ La aplicación queda en `http://localhost:5173`.
 
 ---
 
-## 🔌 Contrato de API
+## Contrato de API
 
 Las respuestas exitosas siguen el envoltorio:
 
@@ -185,7 +185,7 @@ El login devuelve `token` y `user`; el registro envía `name`, `password`, `emai
 
 ---
 
-## 🛠️ Tecnologías principales
+## Tecnologías principales
 
 - React 19 y TypeScript 5.8.
 - Vite 6.
@@ -198,13 +198,13 @@ El login devuelve `token` y `user`; el registro envía `name`, `password`, `emai
 
 ---
 
-## 🚀 Despliegue
+## Despliegue
 
 No hay workflows de CI/CD en el repositorio. Para publicar, ejecuta `npm run build` y sirve el contenido de `dist/` como sitio estático con fallback a `index.html` para las rutas del cliente. Define las cuatro variables `VITE_*` en el entorno de compilación.
 
 ---
 
-## 📌 Alcance y limitaciones
+## Alcance y limitaciones
 
 - No hay pruebas automatizadas configuradas.
 - Parte del módulo de carrito usa `http://localhost:7878` en lugar de la variable de entorno.
